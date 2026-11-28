@@ -10,6 +10,8 @@ ENV FLASK_ENV=development
 ENV PASSWORD=1qaz@WSX
 # Instalujemy zależności
 RUN pip install --no-cache-dir -r requirements.txt
+# Uruchamiamy testy - niepowodzenie testów przerywa docker build
+RUN pip install --no-cache-dir pytest==8.3.3 && python -m pytest -v -p no:cacheprovider project/books/test_models.py
 
 # Ustawiamy zmienną środowiskową, aby Flask wiedział, jak uruchomić aplikację
 ENV FLASK_APP=app.py
